@@ -70,3 +70,30 @@ fab runserver
 ```
 
 Then go to http://localhost:8080/textcoder/ to see the main interface.
+
+MacOS Setup Gotchas
+----------------------
+Below are the steps to get the dataset imported from a Mac machine. You may or may not need to use these steps for Windows. For importing the dataset, the commands need to be run from the Vagrant VM.
+
+Open a terminal at the root of the repository
+Start the VM. Use one of the following commands depending on the state of the VM.
+```
+vagrant up
+```
+```
+vagrant resume
+```
+From the terminal, connect to the shell
+```
+vagrant ssh
+```
+Run the commands from the dataset import instructions listed above, up until running the service.
+Before calling "fab runserver" and after running all the data import/process commands, set the dev setting in .env file at lines 3-4: 
+```
+DJANGO_SETTINGS_MODULE=msgvis.settings.dev
+DEBUG=True
+```
+Then run the server.
+```
+fab runserver
+```

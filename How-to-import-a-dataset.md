@@ -52,21 +52,24 @@ For example, the corresponding command of the setup above should be
 python manage.py build_tweet_dictionary 1 ../datasets/rumor/converted_tweets/*.id
 ```
 
-Then extract topics (This is for getting the features)
+Then extract features
 ```
-python manage.py extract_topics <dataset_id> 
+python manage.py extract_features <dataset_id> 
 ```
 
 For example:
 ```
-python manage.py extract_topics 1
+python manage.py extract_features 1
 ```
-(You can chance # topics by adding --topics <topic N>)
-
 
 After finish all the steps above, you should be able to run
 ```
 fab runserver
+```
+
+If you get an error message to ask you set DEBUG flag, go to find .env file under the repo root.
+```
+DEBUG=True
 ```
 
 Then go to http://localhost:8080/textcoder/ to see the main interface.
@@ -86,14 +89,4 @@ vagrant resume
 From the terminal, connect to the shell
 ```
 vagrant ssh
-```
-Run the commands from the dataset import instructions listed above, up until running the service.
-Before calling "fab runserver" and after running all the data import/process commands, set the dev setting in .env file at lines 3-4: 
-```
-DJANGO_SETTINGS_MODULE=msgvis.settings.dev
-DEBUG=True
-```
-Then run the server.
-```
-fab runserver
 ```
